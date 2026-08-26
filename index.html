@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Student / Teacher Portal</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="topbar">
+    <h1>School Portal</h1>
+    <div class="controls">
+      <button type="button" id="themeToggle" class="secondary small-btn">Dark mode</button>
+      <div id="sessionControls"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="auth-shell">
+      <div class="auth" id="authSection">
+        <div class="card auth-card">
+          <div class="brand-tag">Student & Teacher Login</div>
+          <h2 id="authTitle">Welcome back</h2>
+          <form id="authForm">
+            <div class="row">
+              <label for="email">Email</label>
+              <input type="email" id="email" required>
+            </div>
+            <div class="row">
+              <label for="password">Password</label>
+              <input type="password" id="password" placeholder="Enter your password" required>
+            </div>
+            <div class="row checkbox-row">
+              <label><input type="checkbox" id="remember"> Remember me</label>
+            </div>
+            <div class="row gap">
+              <button type="submit" id="authSubmit">Sign in</button>
+              <button type="button" id="toggleToSignup" class="link">Create account</button>
+            </div>
+            <p class="error" id="authError"></p>
+          </form>
+        </div>
+        <div class="card hidden auth-card" id="signupCard">
+          <div class="brand-tag alt">New account</div>
+          <h2>Create account</h2>
+          <form id="signupForm">
+            <div class="row">
+              <label for="name">Full name</label>
+              <input type="text" id="name" placeholder="Enter your full name" title="Full name" required>
+            </div>
+            <div class="row">
+              <label for="s_email">Email</label>
+              <input type="email" id="s_email" placeholder="Enter your email" title="Email address" required>
+            </div>
+            <div class="row">
+              <label>Password</label>
+              <input type="password" id="s_password" placeholder="Enter your password" title="Password" required>
+            </div>
+            <div class="row">
+              <label for="role">Role</label>
+              <select id="role" title="Select your role">
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+              </select>
+            </div>
+            <div class="row student-fields">
+              <label for="studentId">Student ID</label>
+              <input type="text" id="studentId" placeholder="Enter your student ID" title="Student ID">
+            </div>
+            <div class="row teacher-fields hidden">
+              <label for="employeeId">Employee ID</label>
+              <input type="text" id="employeeId" placeholder="Enter your employee ID" title="Employee ID">
+            </div>
+            <div class="row">
+              <label for="department">Department</label>
+              <input type="text" id="department" placeholder="Enter your department" title="Department">
+            </div>
+            <div class="row gap">
+              <button type="submit">Create account</button>
+              <button type="button" id="toggleToSignin" class="link">Back to sign in</button>
+            </div>
+            <p class="error" id="signupError"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="card full">
+        <div class="dashHeader">
+          <h2 id="dashTitle">Dashboard</h2>
+          <div>
+            <button id="logoutBtn" class="secondary">Logout</button>
+          </div>
+        </div>
+        <div id="dashContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
